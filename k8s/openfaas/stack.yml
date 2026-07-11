@@ -1,0 +1,37 @@
+﻿version: 1.0
+
+provider:
+  name: openfaas
+  gateway: http://127.0.0.1:8080/
+
+functions:
+
+  authenticate:
+    image: public.ecr.aws/c7k6o8c5/authenticate:latest
+    environment:
+      POSTGRES_HOST: postgres-service.default.svc.cluster.local
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: mspr
+      POSTGRES_PASSWORD: mspr
+      POSTGRES_DB: msprdb
+      ENCRYPTION_KEY: change-me-32-bytes-key-for-aes!!
+
+  twofa:
+    image: public.ecr.aws/c7k6o8c5/twofa:latest
+    environment:
+      POSTGRES_HOST: postgres-service.default.svc.cluster.local
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: mspr
+      POSTGRES_PASSWORD: mspr
+      POSTGRES_DB: msprdb
+      ENCRYPTION_KEY: change-me-32-bytes-key-for-aes!!
+
+  generate-password:
+    image: public.ecr.aws/c7k6o8c5/generate-password:latest
+    environment:
+      POSTGRES_HOST: postgres-service.default.svc.cluster.local
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: mspr
+      POSTGRES_PASSWORD: mspr
+      POSTGRES_DB: msprdb
+      ENCRYPTION_KEY: change-me-32-bytes-key-for-aes!!
